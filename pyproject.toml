@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skeleton-reid-viewer"
+version = "0.1.0"
+description = "Multi-person skeleton detection with Re-ID tracking"
+requires-python = ">=3.9"
+dependencies = [
+    "pyrealsense2>=2.55.0",
+    "rtmlib>=0.0.5",
+    "boxmot>=11.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "opencv-python>=4.9.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+skeleton-viewer = "skeleton_viewer.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,29 @@
+camera:
+  source: 0               # 0=웹캠, 1=외부카메라, "realsense"=D455, "video.mp4"=파일
+  width: 1280
+  height: 720
+  fps: 30
+
+pose:
+  model: rtmo-l           # rtmo-s / rtmo-m / rtmo-l
+  backend: onnxruntime
+  device: cuda
+  score_threshold: 0.4    # 이 값 미만 keypoint는 미감지로 처리
+
+tracker:
+  type: botsort           # botsort (Re-ID 포함) 권장
+  reid_model: osnet_x0_25_msmt17   # OSNet Re-ID 모델 (boxmot 자동 다운로드)
+  device: cuda
+  track_thresh: 0.5       # 감지 신뢰도 임계값
+  match_thresh: 0.8       # 트랙-감지 매칭 임계값
+  track_buffer: 60        # ID 소실 후 유지 프레임 수 (30fps 기준 2초)
+
+display:
+  window_name: "Multi-Person Skeleton Re-ID"
+  show_bbox: true          # 바운딩박스 표시 여부
+  show_track_id: true      # Track ID 텍스트 표시 여부
+  show_confidence: false   # 관절 신뢰도 표시 여부
+  show_fps: true           # FPS 표시 여부
+  skeleton_thickness: 2    # 스켈레톤 선 굵기
+  keypoint_radius: 4       # 관절 원 반지름
+  max_persons: 10          # 시각화할 최대 인원 수

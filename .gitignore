@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+*.pt
+trt_cache/
+*.onnx
+screenshot_*.png
+output.mp4
+.eggs/
